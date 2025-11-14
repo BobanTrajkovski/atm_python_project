@@ -1,0 +1,45 @@
+1. atm.py
+
+This code is the main user interface for an ATM program. It starts by connecting to the database and setting up the ATM system. Users log in by entering a 4-digit PIN, with three attempts allowed for security.
+
+Once logged in, users can check their balance, deposit or withdraw money, make payments, and update personal info like PIN, email, or name through a simple menu. The program validates all inputs and handles errors by logging them while keeping the program running smoothly.
+
+This module works with other parts of the program—like the database, models, and utilities—to provide a safe and easy way for users to manage their bank accounts via the command line.
+
+2. create_test_user.py
+
+This script is designed to add a test user to the ATM program’s database. It connects to the SQLite database and inserts a new user with preset details—name, email, and a simple PIN. After creating the user, it immediately creates an associated bank account with an initial balance of 500. This setup is useful for testing the application without needing to manually create users through the main program. Once the data is saved, the connection closes, and a confirmation message is printed to indicate success. We need to run this file first so that the user is insterted.
+
+3. database.py
+
+This script initializes the database for the ATM program by creating the necessary tables if they don’t already exist. It connects to an SQLite database file named "atm.db" and defines three tables:
+
+users – stores user details like name, email, and PIN.
+
+accounts – links each user to an account with a balance.
+
+transactions – records all financial activities such as deposits, withdrawals, and payments, along with timestamps and related info.
+
+By ensuring these tables exist, this setup prepares the database to store and manage all essential ATM data reliably before the program runs.
+
+4. logger.py
+
+This module handles logging for the ATM program. It provides two functions: one records user actions like transactions in a CSV file with timestamps, user IDs, action descriptions, and amounts; the other logs error messages to a text file along with the time they occurred. The error logger also prints messages to the console to confirm whether logging was successful or if any issues happened during writing. At the end, it demonstrates the error logger by forcing a test error message.
+
+5. models.py
+
+This code defines the core backend classes for the ATM program: User, Account, and ATM. The User and Account classes hold basic information about the user and their bank account, respectively.
+
+The ATM class manages the connection to the database and handles all user interactions with their account. It allows users to log in by verifying their PIN, then access features like checking their balance, depositing and withdrawing money, making payments, and updating personal details such as PIN, email, and name.
+
+Each transaction updates the database accordingly and records the action through a logging function to keep a history of all operations. The class also includes safeguards, such as checking for sufficient funds before withdrawals or payments. Overall, this class serves as the program’s main interface for safely managing user accounts and transactions.
+
+6. reports.py
+
+This function provides a visual summary of an account’s transaction history. It connects to the database and loads all transactions for a given account into a pandas DataFrame. If no transactions exist, it informs the user.
+
+The function then prints basic statistics about transaction amounts, such as count, mean, and max values. It creates several charts using matplotlib to help users understand their financial activity: a line graph showing balance changes over time, a bar chart breaking down payments by merchant, and a trend line displaying monthly spending patterns. These visuals make it easier for users to track their spending habits and financial health.
+
+7. utils
+
+These two functions validate user input for the ATM program. The first, is_valid_pin, checks that the PIN consists of exactly four digits, ensuring it meets basic security format requirements. The second, is_valid_amount, verifies that the input can be converted to a positive number, making sure that transaction amounts are valid and sensible before processing.
